@@ -165,6 +165,19 @@ const ICONES = {
     ),
   },
 
+  tabela: {
+    w: 34,
+    h: 30,
+    art: (
+      <>
+        <rect x="1" y="1" width="32" height="28" {...T} />
+        <path d="M1 9 H33" {...T} />
+        <path d="M12 9 V29 M23 9 V29" {...T} />
+        <path d="M1 16 H33 M1 22.5 H33" {...T} strokeDasharray="3.5 2.5" />
+      </>
+    ),
+  },
+
   envelope: {
     w: 20,
     h: 16,

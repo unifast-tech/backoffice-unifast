@@ -16,7 +16,7 @@ export const MODULO_VENDAS = {
   id: 'vendas',
   nome: 'Módulo Vendas',
   descricao: 'Quatro funcionalidades do módulo comercial da tecnologia Campuzz.',
-  checkpoint: '27/11/2026',
+  checkpoint: '11/12/2026',
   funcoes: [
     {
       id: 'data',
@@ -31,14 +31,14 @@ export const MODULO_VENDAS = {
         {
           sistema: 'Metriczz',
           texto:
-            'Primeira versão pronta em stage, em QA. A publicação em produção espera o QA ' +
-            'e o IAM em produção; o histórico da Eduzz pela API está em importação.',
+            'Primeira versão em stage, em QA. Histórico da Eduzz pela API com 2 de 12 contas ' +
+            'comparadas; novo nome e visual concluídos.',
         },
         {
           sistema: 'Databricks',
           texto:
-            'Vendas e receita da Routerfy corrigidas na produção (25/11). Coprodução Eduzz ' +
-            'parada até a reunião com a Eduzz.',
+            'Contratos de dados da bronze em produção; status dos contratos da Edunext e ' +
+            'verificação de qualidade a caminho. Coprodução Eduzz parada até a reunião com a Eduzz.',
         },
       ],
     },
@@ -51,8 +51,8 @@ export const MODULO_VENDAS = {
         {
           sistema: 'Metriczz',
           texto:
-            'Marketing e telas de gestão de leads inspiradas no Mixpanel seguem no backlog, ' +
-            'sem prazo.',
+            'Telas de gestão de leads inspiradas no Mixpanel seguem no backlog, sem prazo; ' +
+            'a aba Marketing entrou na Sprint 2.',
         },
         {
           texto:
@@ -69,14 +69,20 @@ export const MODULO_VENDAS = {
       futuro: { nome: 'LeadsHug', sistemaId: 'u3' },
       andamento: [
         {
-          sistema: 'LeadsHug',
+          sistema: 'Wpp Hub',
           texto:
-            'Contatos e CRM implementados no ambiente local; a experiência integrada no ' +
-            'desenho Campuzz Connect está em revisão.',
+            'Configuração urgente de quatro números (Secretaria, Financeiro e ' +
+            'Relacionamento), em andamento. A Secretaria pediu integrar a compra do aluno ' +
+            'no mesmo fluxo do Bitrix.',
         },
         {
-          sistema: 'Wpp Hub',
-          texto: 'Treinamento do comercial para os disparos e bases preparadas por consultor.',
+          sistema: 'Wpp Ofc',
+          texto: 'Disparos pela API para quatro listas de leads, com um modelo por consultor (30/11).',
+        },
+        {
+          sistema: 'LeadsHug',
+          texto:
+            'Experiência integrada em revisão; a primeira versão sai depois do retorno do recesso.',
         },
         { texto: 'Unificação de canais no backlog, sem descrição.' },
       ],
@@ -92,6 +98,12 @@ export const MODULO_VENDAS = {
           texto:
             'Páginas de acompanhamento do Meta Ads e das vendas para o expert, ' +
             'publicadas em Workers da Cloudflare.',
+        },
+        {
+          sistema: 'Metriczz',
+          texto:
+            'A aba Marketing passa a mostrar as campanhas da Meta Ads por produtor: tela ' +
+            'construída, a caminho do stage.',
         },
       ],
     },
@@ -111,8 +123,10 @@ export const GRUPOS_APOIO = [
   {
     id: 'fiscal',
     nome: 'Financeiro & Fiscal',
-    sistemaIds: ['u2'],
-    descricao: 'Emissão, monitoramento e gestão de notas fiscais.',
+    sistemaIds: ['u2', 'u10'],
+    descricao:
+      'Emissão, monitoramento e gestão de notas fiscais, e a consulta de contratos, ' +
+      'faturas e transações no DataFast.',
   },
   {
     id: 'produto-tech',

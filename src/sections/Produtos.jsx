@@ -53,8 +53,11 @@ function fotosDe(sistema) {
   })
 }
 
-/* na ordem dos codigos: U0, U1, U2... */
-const PRODUTOS = [NUCLEO, ...SISTEMAS].sort((a, b) => a.code.localeCompare(b.code))
+/* na ordem dos codigos: U0, U1, U2... U10 (comparacao numerica, senao o U10
+   cai entre o U1 e o U2) */
+const PRODUTOS = [NUCLEO, ...SISTEMAS].sort((a, b) =>
+  a.code.localeCompare(b.code, 'pt-BR', { numeric: true }),
+)
 
 /* A ficha inteira fica a mostra, sem modal. O filtro (linha unica no topo) e
    o carrossel (a esquerda) ficam fixos enquanto o texto rola a direita, entao

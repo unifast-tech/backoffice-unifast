@@ -1,6 +1,6 @@
 /* Conteúdo fornecido pelo time: atualização de 12/11/2026 do pipeline
    financeiro no Databricks (PRs #1 a #18, fichas M-0001 a M-0006) e tarefas
-   da Sprint 1 no Bitrix (epic Databricks, lidas em 27/11/2026).
+   das Sprints 1 e 2 no Bitrix (epic Databricks, lidas em 11/12/2026).
    Totais de receita e de taxas da empresa ficam fora da página, no mesmo
    critério das telas do Relatório Diário, que têm os valores borrados.
    O status e a identificação ficam no catálogo systems.js. */
@@ -178,26 +178,101 @@ export const FICHA_DATABRICKS = {
       ],
     },
     {
-      titulo: 'PUBLICADO · AGUARDANDO CONFIRMAÇÃO',
-      pendente: true,
+      titulo: 'SPRINT 1 · CONFIRMADO',
       itens: [
         {
           nome: 'PR #28 · nenhum evento de venda do Mongo some sem erro',
-          descricao:
-            'Mesclado em 24/11 e publicado na produção em 25/11. Falta confirmar a ' +
-            'execução da madrugada de 26/11.',
+          descricao: 'Publicado na produção em 25/11 e concluído.',
         },
         {
           nome: 'PRs #25 e #29 · segurança',
           descricao:
             'Testes isolados da produção e senha da Edunext fora do código, trocada e ' +
-            'guardada no cofre em 25/11. Falta uma ingestão de 26/11 sem erro.',
+            'guardada no cofre. Concluído.',
+        },
+      ],
+    },
+    {
+      titulo: 'SPRINT 2 · EM PRODUÇÃO',
+      itens: [
+        {
+          nome: 'Contratos de dados da bronze · PRs #30 e #31',
+          descricao:
+            'Cada tabela de entrada da Routerfy, da Edunext e do Asaas declara as colunas ' +
+            'obrigatórias, o tipo e o que pode vir vazio, e um teste compara o código com ' +
+            'o contrato a cada mudança. Publicado em 27/11; falta conferir o primeiro run.',
+        },
+      ],
+    },
+    {
+      titulo: 'SPRINT 2 · EM ANDAMENTO',
+      pendente: true,
+      texto: 'Sprint de 30/11 a 18/12/2026.',
+      itens: [
+        {
+          nome: 'Status dos contratos da Edunext pelas parcelas',
+          descricao:
+            'O status estava congelado desde 29/06, porque a API de contratos da Edunext ' +
+            'responde erro a todas as chamadas. Os contratos sem mudança mantêm o status ' +
+            'oficial e os 31 com fatura alterada passam a ter o status calculado pelas ' +
+            'parcelas; a regra bateu em 94% dos casos conferidos. Testada, aguarda publicação.',
+        },
+        {
+          nome: 'Verificação de qualidade a cada gravação',
+          descricao:
+            'Cada tabela gravada é conferida no mesmo run: colunas, tipos, vazios e ' +
+            'repetições. Implementada com teste; nos 7 primeiros runs ela só alerta.',
         },
         {
           nome: 'Fechamento da receita Routerfy',
           descricao:
-            'Explicar duas faturas de R$ 1,23, conferir as 4 faturas fantasmas, validar ' +
-            'com as áreas e aplicar o filtro no painel “BI Unifast v1”.',
+            'As duas faturas de R$ 1,23 foram explicadas. Faltam conferir as 4 faturas ' +
+            'fantasmas, validar com as áreas e aplicar o filtro no painel “BI Unifast v1”.',
+        },
+        {
+          nome: 'Higiene',
+          descricao:
+            'Arquivos de teste no workspace, alertas falsos e transações sem identificador. ' +
+            'A Edunext saiu da fila e a coleta do relatório de contratos será removida.',
+        },
+      ],
+    },
+    {
+      titulo: 'SPRINT 2 · A FAZER',
+      pendente: true,
+      itens: [
+        {
+          nome: 'Camada de entrada sem duplicatas',
+          descricao:
+            '29% das transações e 14% das assinaturas da bronze eram duplicatas exatas ' +
+            '(medição de 25/11). Cada fonte passa a ter os eventos sem duplicata e o ' +
+            'estado atual de cada registro.',
+        },
+        {
+          nome: 'Valor das vendas pagas por regra de negócio',
+          descricao:
+            'Em 1.695 vendas pagas da Routerfy, a plataforma envia registros da mesma ' +
+            'fatura com valores diferentes e sem data para desempatar. A regra será ' +
+            'definida e o antes e depois, validado antes do merge.',
+        },
+        {
+          nome: 'Faturas pagas em partes',
+          descricao:
+            'Seis casos em que uma fatura tem várias transações e pagamentos, como a ' +
+            'fatura de R$ 13.800 paga em três partes.',
+        },
+        {
+          nome: 'Provedor, bandeira e cliente',
+          descricao:
+            '3 transações pagas sem provedor, 329 de cartão sem bandeira e cerca de 195 ' +
+            'vendas sem cliente.',
+        },
+        {
+          nome: 'Testes automáticos',
+          descricao:
+            'Os testes levam de 13 a 19 minutos a cada mudança. O plano define o que roda ' +
+            'em cada mudança, no merge e à noite, e liga os testes a uma área isolada da ' +
+            'produção, para validar o pipeline sem execução manual.',
         },
       ],
     },
@@ -238,10 +313,6 @@ export const FICHA_DATABRICKS = {
             'pagamentos em duplicidade, que por decisão ficam fora das vendas, e 6 têm ' +
             'valores que não batem com a fatura e vão para uma ficha própria.',
         },
-        {
-          nome: 'Transação extra paga',
-          descricao: 'Uma fatura de R$ 13.800 tem uma transação extra paga de R$ 6.550.',
-        },
       ],
     },
   ],
@@ -276,23 +347,26 @@ export const FICHA_DATABRICKS = {
     ['Staging', 'Lê o bronze de produção sem escrever nele'],
   ],
   statusDetalhe: [
-    'Sprint 1 (Bitrix, 27/11/2026). O pipeline está em produção e é a base da receita ' +
-      'Routerfy no BI. As correções de confiabilidade das vendas e da receita Routerfy ' +
-      'chegaram à produção e foram medidas em 25/11.',
-    'A ingestão do Mongo e as correções de segurança foram publicadas em 25/11 e ' +
-      'aguardam a confirmação da execução de 26/11.',
-    'A coprodução Eduzz está parada à espera de uma reunião com a Eduzz, porque a ' +
+    'Sprint 2 (Bitrix, 11/12/2026). O pipeline está em produção e é a base da receita ' +
+      'Routerfy no BI. A ingestão do Mongo e as correções de segurança da Sprint 1 foram ' +
+      'concluídas.',
+    'A Sprint 2 protege o pipeline: os contratos de dados da bronze estão em produção, ' +
+      'e a verificação de qualidade a cada gravação e o status dos contratos da Edunext ' +
+      'estão a caminho. Depois vêm a camada de entrada sem duplicatas e o valor das ' +
+      'vendas pagas por regra de negócio.',
+    'A coprodução Eduzz segue parada à espera de uma reunião com a Eduzz, porque a ' +
       'plataforma não guarda o histórico dos percentuais.',
   ],
   proximosPassos: [
-    'Confirmar a execução de 26/11 da ingestão do Mongo e da Edunext',
-    'Fechar a receita Routerfy: faturas de R$ 1,23, faturas fantasmas, validação com as áreas e filtro no BI',
+    'Publicar o status dos contratos da Edunext e conferir o primeiro run dos contratos de dados',
+    'Fechar a receita Routerfy: faturas fantasmas, validação com as áreas e filtro no BI',
+    'Tirar as duplicatas da camada de entrada',
+    'Definir a regra do valor das vendas pagas',
     'Reunir com a Eduzz para destravar a coprodução',
-    'Escolher o desenho da M-0006 (venda ligada à transação cancelada)',
   ],
   fonte:
-    'Atualização do time de 12/11/2026 (PRs #1 a #18) e tarefas da Sprint 1 no ' +
-    'Bitrix (projeto Projetos Tech, epic Databricks), lidas em 27/11/2026. ' +
+    'Atualização do time de 12/11/2026 (PRs #1 a #18) e tarefas das Sprints 1 e 2 no ' +
+    'Bitrix (projeto Projetos Tech, epic Databricks), lidas em 11/12/2026. ' +
     'Os totais de receita e de taxas da empresa não são exibidos nesta página.',
   papel: 'Pipeline financeiro e infraestrutura de dados da UniFast.',
 }
