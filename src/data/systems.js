@@ -2,6 +2,7 @@ import { FICHA_RELATORIO_DIARIO } from './relatorio-diario.js'
 import { FICHA_DATABRICKS } from './databricks.js'
 import { FICHA_CERTIFICADOR } from './certificador.js'
 import { FICHA_MCP_BITRIX24 } from './mcp-bitrix24.js'
+import { FICHA_DATAFAST } from './datafast.js'
 
 /* Catálogo de sistemas. Os grupos funcionais ficam em groups.js. */
 
@@ -47,10 +48,11 @@ export const NUCLEO = {
   name: 'ACCOUNTZZ',
   sub: 'IDENTIDADE & SEGURANÇA',
   icon: 'cadeado',
-  /* MVP rodando. V2: arquitetura finalizada em 13/11, prototipação em 18/11. */
-  status: 'MVP RODANDO · V2: PROTOTIPAÇÃO EM 18/11',
+  /* MVP rodando. V2: prototipação feita, desenvolvimento iniciado (27/11);
+     prazo no 1º trimestre de 2027, com meta em 31/01/2027. */
+  status: 'MVP RODANDO · V2 ATÉ 31/01/2027',
   state: 'producao',
-  checkpoint: '12/11/2026',
+  checkpoint: '27/11/2026',
   /* Estado técnico da conexão, separado do papel transversal no ecossistema. */
   conectado: false,
   box: { x: 615, y: 794, w: 211, h: 210 },
@@ -102,13 +104,11 @@ export const NUCLEO = {
     statusDetalhe: [
       'O MVP está rodando, com a API funcionando e a documentação pronta para uso. ' +
         'Nenhum sistema está conectado a ele ainda.',
-      'A arquitetura da v2 está em finalização, com conclusão prevista para ' +
-        'sexta-feira, 13/11/2026.',
-      'A prototipação da v2 está marcada para quarta-feira, 18/11/2026.',
+      'A v2 já passou pela prototipação e está em desenvolvimento (atualização do ' +
+        'time de 27/11/2026). O prazo é o 1º trimestre de 2027, com meta em 31/01/2027.',
     ],
     proximosPassos: [
-      'Finalizar a arquitetura da v2 na sexta-feira, 13/11/2026',
-      'Prototipar a v2 na quarta-feira, 18/11/2026',
+      'Entregar a v2 até 31/01/2027 (1º trimestre de 2027)',
       'Conectar o UniNotas e o Metriczz (login pelo Accountzz)',
     ],
     papel: 'Serviço central de autenticação e autorização da UniFast.',
@@ -123,10 +123,10 @@ export const SISTEMAS = [
     sub: 'ANALYTICS & BI',
     icon: 'grafico',
     /* Primeira versão em stage, em QA. A primeira publicação em produção
-       depende do QA e do IAM em produção (Sprint 1, Bitrix). */
+       depende do QA e do IAM em produção (Sprint 2, Bitrix). */
     status: 'EM STAGE · QA PARA A PRODUÇÃO',
     state: 'testes',
-    checkpoint: '27/11/2026',
+    checkpoint: '11/12/2026',
     box: { x: 170, y: 584, w: 260, h: 150 },
     ficha: {
       subtitulo: 'Dashboards, métricas e inteligência de dados da UniFast',
@@ -214,22 +214,62 @@ export const SISTEMAS = [
           ],
         },
         {
-          titulo: 'SPRINT 1 · EM ANDAMENTO',
+          titulo: 'SPRINT 2 · CONCLUÍDO',
+          itens: [
+            {
+              nome: 'Novo nome e visual · Campuzz Data Module Metriczz',
+              descricao: 'Tarefa concluída na Sprint 2 (11/12), depois da apresentação do material visual.',
+            },
+            {
+              nome: 'Vídeo de treinamento',
+              descricao: 'Vídeo e roteiro para orientar novos usuários da plataforma (01/12).',
+            },
+          ],
+        },
+        {
+          titulo: 'SPRINT 2 · EM ANDAMENTO',
           pendente: true,
+          texto: 'Sprint de 30/11 a 18/12/2026.',
           itens: [
             {
               nome: 'Histórico da Eduzz pela API · prioridade máxima',
               descricao:
-                'O importador está no stage desde 24/11. Falta listar as contas, medir a ' +
-                'primeira e importar conta a conta, com conferência do responsável. Se a ' +
-                'venda da API não for reconhecida igual à do webhook, nada é gravado.',
+                'O importador está no stage e a primeira conta confirmou que a venda da API ' +
+                'é reconhecida igual à do webhook. 2 de 12 contas foram comparadas; falta ' +
+                'comparar e importar as demais e analisar as 7.843 faturas que nunca chegaram.',
             },
             {
-              nome: 'QA no celular',
+              nome: 'QA no celular e no computador',
               descricao:
-                'A primeira rodada (18 e 19/11) teve 44 itens: 40 ok, 3 pulados e 1 falha ' +
-                'já corrigida. Faltam os roteiros das entregas novas, os itens de computador ' +
-                'e o restante do convite (sinais do IAM e pessoa excluída).',
+                'Faltam os roteiros das entregas da Sprint 1 (recebíveis futuros, alunos por ' +
+                'produto, comparativo por tipo, devido e vencido, desvincular chave), os 56 ' +
+                'itens de computador e o restante do convite.',
+            },
+            {
+              nome: 'Marketing pela Meta Ads',
+              descricao:
+                'A aba Marketing, hoje «em breve», passa a mostrar as campanhas da Meta Ads ' +
+                'por produtor. Tela construída e estudo da ligação entre conta de anúncio e ' +
+                'produtor feitos; falta levar ao stage e aplicar os ajustes da validação.',
+            },
+            {
+              nome: 'Contas da Routerfy que só enviam faturas por webhook',
+              descricao:
+                'Cadastro do webhook de cada conta, numa sessão curta com o responsável, ' +
+                'para que as faturas delas cheguem ao Metriczz.',
+            },
+            {
+              nome: 'Segurança',
+              descricao:
+                'E-mail fora do log do servidor, convite protegido contra a revogação ' +
+                'simultânea e campo da credencial sem a oferta de salvar senha.',
+            },
+            {
+              nome: 'Segunda leva de bugs e ajustes visuais',
+              descricao:
+                'O texto do «?» de cada medida já foi reescrito no stage. Faltam o tempo ' +
+                'esgotado ao rodar a importação, a corrida entre vincular chave e remover ' +
+                'produtor e os itens reprovados no QA.',
             },
           ],
         },
@@ -244,19 +284,12 @@ export const SISTEMAS = [
                 'remoção das variáveis do Firebase e a conferência dos tokens. A publicação ' +
                 'segue o runbook.',
             },
-            {
-              nome: 'Novo nome e visual · Campuzz Data Module Metriczz',
-              descricao:
-                'Decisão de 16/11. Nada começa antes da apresentação do material visual; ' +
-                'depois, a troca vai ao stage e passa pelo QA.',
-            },
           ],
         },
         {
           titulo: 'BACKLOG',
           pendente: true,
           itens: [
-            { nome: 'Marketing', descricao: 'No backlog do projeto, ainda sem descrição.' },
             { nome: 'Integração Eduzz', descricao: 'No backlog do projeto, ainda sem descrição.' },
           ],
         },
@@ -264,14 +297,14 @@ export const SISTEMAS = [
       evolucao: {
         texto:
           'A primeira versão está pronta em stage e caminha para a primeira publicação ' +
-          'em produção, que depende do QA e do IAM em produção. O produto também passa ' +
-          'a se chamar Campuzz Data Module Metriczz. Depois, o Metriczz passa a atender ' +
+          'em produção, que depende do QA e do IAM em produção. O produto passa a se ' +
+          'chamar Campuzz Data Module Metriczz. Depois, o Metriczz passa a atender ' +
           'também o módulo Leads.',
         itens: [
           'Histórico completo da Eduzz importado pela API, conta a conta',
           'QA de celular e de computador concluído e primeira publicação na main',
-          'Novo nome e visual: Campuzz Data Module Metriczz',
-          'Marketing e telas de gestão de leads inspiradas no Mixpanel, ainda sem prazo',
+          'Aba Marketing com as campanhas da Meta Ads por produtor',
+          'Telas de gestão de leads inspiradas no Mixpanel, ainda sem prazo',
         ],
       },
       ecossistema: [
@@ -330,23 +363,23 @@ export const SISTEMAS = [
         ['Infraestrutura', 'Railway'],
       ],
       statusDetalhe: [
-        'Sprint 1 (Bitrix, 27/11/2026). A primeira versão está pronta em stage, com cerca de ' +
-          'dez entregas feitas entre 16 e 24/11, e ainda não foi publicada em produção.',
-        'Estão em andamento o histórico da Eduzz pela API, prioridade máxima da sprint, e ' +
-          'o QA no celular. A primeira publicação na main espera o QA, o IAM em produção e ' +
-          'a limpeza de segurança da saída do Firebase.',
-        'O produto vai passar a se chamar Campuzz Data Module Metriczz, com visual novo.',
+        'Sprint 2 (Bitrix, 11/12/2026). A primeira versão segue pronta em stage, com as ' +
+          'entregas da Sprint 1, e ainda não foi publicada em produção.',
+        'O histórico da Eduzz pela API continua como prioridade máxima: 2 de 12 contas ' +
+          'comparadas. Também estão em andamento o QA, a aba Marketing com a Meta Ads, as ' +
+          'contas da Routerfy por webhook e os ajustes de segurança.',
+        'A tarefa do novo nome e visual, Campuzz Data Module Metriczz, foi concluída.',
       ],
       proximosPassos: [
-        'Importar o histórico da Eduzz conta a conta e conferir',
+        'Comparar e importar o histórico da Eduzz nas 10 contas restantes',
         'Concluir o QA de celular e de computador',
+        'Levar a aba Marketing ao stage',
         'Publicar a primeira versão na main, com o IAM em produção',
-        'Aplicar o novo nome e visual depois da apresentação do material',
-        'Detalhar Marketing e gestão de leads, hoje no backlog',
       ],
       fonte:
-        'Tarefas da Sprint 1 e do backlog no Bitrix (projeto Projetos Tech, epic ' +
-        'Metriczz), lidas em 27/11/2026. Responsável: Gabriel Moura.',
+        'Tarefas da Sprint 2 e do backlog no Bitrix (projeto Projetos Tech, prefixo ' +
+        'Metriczz), lidas em 11/12/2026. Responsável: Gabriel Moura; vídeo de ' +
+        'treinamento por Lucas Paifer.',
       papel: 'Central de métricas, relatórios e dashboards da UniFast.',
     },
   },
@@ -409,11 +442,11 @@ export const SISTEMAS = [
     name: 'CERTIFICADOR',
     sub: 'CERTIFICADOS & HISTÓRICOS',
     icon: 'certificado',
-    /* Em homologação no Railway com dados fictícios; dados reais só depois
-       das provas de proteção e recuperação do banco (Sprint 1, Bitrix). */
-    status: 'EM HOMOLOGAÇÃO',
+    /* Homologação aprovada em 27/11 (18 de 18 casos, dados fictícios); dados
+       reais só depois das provas de proteção e recuperação do banco. */
+    status: 'HOMOLOGADO · EM IMPLANTAÇÃO',
     state: 'testes',
-    checkpoint: '27/11/2026',
+    checkpoint: '11/12/2026',
     ficha: FICHA_CERTIFICADOR,
   },
   {
@@ -437,7 +470,7 @@ export const SISTEMAS = [
     /* Pipeline em produção, base da receita Routerfy no BI; remodelação em curso. */
     status: `${ESTADOS.producao} · EM REMODELAÇÃO`,
     state: 'producao',
-    checkpoint: '12/11/2026',
+    checkpoint: '11/12/2026',
     ficha: FICHA_DATABRICKS,
   },
   {
@@ -450,7 +483,7 @@ export const SISTEMAS = [
        serem cobertos por ele */
     status: `${ESTADOS.desenvolvimento} · EM REVISÃO`,
     state: 'desenvolvimento',
-    checkpoint: '27/11/2026',
+    checkpoint: '11/12/2026',
     box: { x: 170, y: 1064, w: 260, h: 150 },
     ficha: {
       subtitulo: 'Central de relacionamento com o cliente da UniFast',
@@ -620,15 +653,17 @@ export const SISTEMAS = [
           ],
         },
         {
-          titulo: 'SPRINT 1 · EM ANDAMENTO',
+          titulo: 'EM ANDAMENTO',
           pendente: true,
+          texto: 'Sem tarefas na Sprint 2; a situação abaixo é a de 09/12/2026.',
           itens: [
             {
               nome: 'Experiência integrada · ST-UI-INT-01 · em revisão',
               descricao:
                 'Pessoa, negócios e conversas juntos no desenho Campuzz Connect, ' +
-                'absorvendo a tela de Atendimento. O lote de 500 negócios passa e o de 501 ' +
-                'estoura o limite de execução; a causa está sendo isolada.',
+                'absorvendo a tela de Atendimento. A revisão independente terminou sem ' +
+                'liberação: seguem abertos bloqueios na limpeza de processos da suíte de ' +
+                'testes local. A próxima correção espera a aprovação do escopo.',
             },
             {
               nome: 'Typebot',
@@ -690,22 +725,23 @@ export const SISTEMAS = [
           'documentos enviados pelo cliente), o produto passa por uma reconstrução mais ' +
           'criteriosa. Já está pronta a documentação que guia o desenvolvimento: todas as ' +
           'funcionalidades mapeadas, as futuras alinhadas e a arquitetura a seguir.',
-        'Sprint 1 (Bitrix, 27/11/2026): Contatos e CRM (funis, Kanban, ganhos e perdidos) ' +
-          'estão implementados no ambiente local. A experiência integrada de pessoa, ' +
-          'negócios e conversas no desenho Campuzz Connect está em revisão, travada por ' +
-          'um teste de limite com lotes acima de 500 negócios.',
-        'A primeira versão para testes, prevista para 20/11/2026, depende do fechamento ' +
-          'dessa revisão.',
+        'Bitrix, 11/12/2026: Contatos e CRM (funis, Kanban, ganhos e perdidos) estão ' +
+          'implementados no ambiente local. A experiência integrada de pessoa, negócios e ' +
+          'conversas no desenho Campuzz Connect segue em revisão: a revisão independente ' +
+          'terminou sem liberação, por bloqueios na suíte de testes local. O LeadsHug não ' +
+          'tem tarefas na Sprint 2.',
+        'A liberação da primeira versão fica para depois do retorno do recesso, com a ' +
+          'revisão fechada.',
       ],
       proximosPassos: [
-        'Isolar a falha do lote de 501 negócios e fechar a revisão da ST-UI-INT-01',
+        'Aprovar o escopo da correção, fechar os bloqueios e concluir a revisão da ST-UI-INT-01',
         'Validar um fluxo real com Typebot e WhatsApp oficial',
         'Subir o ambiente online persistente para as provas dos canais',
-        'Liberar a primeira versão para testes',
+        'Liberar a primeira versão após o retorno do recesso',
       ],
       fonte:
-        'Estudos do time tech e tarefas da Sprint 1 e do backlog no Bitrix (epic LeadsHug), ' +
-        'lidas em 27/11/2026. Responsável: Lucas Paifer.',
+        'Estudos do time tech e tarefas da Sprint 1 e do backlog no Bitrix (prefixo ' +
+        'LeadsHug), lidas em 11/12/2026. Responsável: Lucas Paifer.',
       papel:
         'Central de relacionamento com o cliente da UniFast, com o WhatsApp como canal principal.',
     },
@@ -719,7 +755,7 @@ export const SISTEMAS = [
     /* finalizado e entregue a equipe; o login pelo Accountzz vem depois */
     status: `${ESTADOS.producao} · CORREÇÃO A PUBLICAR`,
     state: 'producao',
-    checkpoint: '27/11/2026',
+    checkpoint: '11/12/2026',
     box: { x: 1010, y: 824, w: 260, h: 150 },
     ficha: {
       subtitulo: 'Gestão centralizada de notas fiscais da UniFast',
@@ -792,9 +828,26 @@ export const SISTEMAS = [
         ],
       },
       {
-        titulo: 'BACKLOG · ADIADO',
+        titulo: 'SPRINT 2 · AGUARDANDO',
         pendente: true,
         itens: [
+          {
+            nome: 'Checkout FastPay no Nota Gateway (e-Notas)',
+            descricao:
+              'Encaminhar as vendas elegíveis do checkout FastPay à emissão fiscal e ' +
+              'acompanhar o retorno de cada nota, sem emissão duplicada. A chave da API foi ' +
+              'recusada no primeiro teste; espera a confirmação do titular da conta.',
+          },
+        ],
+      },
+      {
+        titulo: 'BACKLOG',
+        pendente: true,
+        itens: [
+          {
+            nome: 'Consulta de notas no novo backoffice',
+            descricao: 'Migrar a consulta de notas do backoffice antigo (unifast.net.br) para o novo.',
+          },
           {
             nome: 'Monitor para produtores externos',
             descricao:
@@ -803,7 +856,7 @@ export const SISTEMAS = [
           },
           {
             nome: 'Emissão pelo e-Notas',
-            descricao: 'API de emissão de notas integrada ao e-Notas. Depende de uma API key válida.',
+            descricao: 'Adiada; retomada pela integração do checkout FastPay ao Nota Gateway.',
           },
         ],
       }],
@@ -877,9 +930,12 @@ export const SISTEMAS = [
         'Sprint 1 (Bitrix, 27/11/2026): a correção da sincronização histórica e a ' +
           'exportação em CSV estão prontas e validadas localmente; falta acompanhar o PR ' +
           'e a liberação em produção.',
+        'Sprint 2 (Bitrix, 11/12/2026): a integração do checkout FastPay ao Nota Gateway ' +
+          '(e-Notas) espera uma chave de API válida.',
       ],
       proximosPassos: [
         'Publicar em produção a correção da sincronização e a exportação',
+        'Validar a chave do Nota Gateway e integrar o checkout FastPay',
         'Login pelo Accountzz',
       ],
       papel:
@@ -1045,7 +1101,20 @@ export const SISTEMAS = [
     /* Em produção no Railway desde 19/11; feed e convites aceitos em 24/11. */
     status: ESTADOS.producao,
     state: 'producao',
-    checkpoint: '27/11/2026',
+    checkpoint: '11/12/2026',
     ficha: FICHA_MCP_BITRIX24,
+  },
+  {
+    id: 'u10',
+    code: 'U10',
+    name: 'DATAFAST',
+    sub: 'CONTRATOS, FATURAS & TRANSAÇÕES',
+    icon: 'tabela',
+    /* Entregas da Sprint 2 concluídas e serviços ativos no Railway (10/12).
+       Fica em testes até o time confirmar o uso pela equipe financeira. */
+    status: 'NO AR NO RAILWAY',
+    state: 'testes',
+    checkpoint: '11/12/2026',
+    ficha: FICHA_DATAFAST,
   },
 ]

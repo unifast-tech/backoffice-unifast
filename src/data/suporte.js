@@ -363,6 +363,300 @@ export const SEMANAS_SUPORTE = [
         responsavel: 'Lucas Paifer',
         status: 'resolvida',
       },
+      {
+        dia: '27/11',
+        titulo: 'Acesso da Secretaria às BUs de duas clientes',
+        sistema: 'BU',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+    ],
+  },
+  {
+    inicio: '2026-11-30',
+    tarefas: [
+      {
+        dia: '30/11',
+        titulo: 'E-mails de boas-vindas · alunos do Tadashi',
+        descricao:
+          'Verificação de por que alunos que já estavam terminando o curso recebiam o ' +
+          'e-mail de boas-vindas.',
+        sistema: 'E-mail',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '30/11',
+        titulo: 'Exclusão de e-mails e retirada de acessos',
+        descricao:
+          'Contas e acessos de duas pessoas que saíram da empresa, com backup das ' +
+          'caixas.',
+        sistema: 'E-mail',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '30/11',
+        titulo: 'Disparos via API para quatro listas de leads',
+        descricao:
+          'Listas de Carolina Caribé, Dra. Monaliza, Leandro Rezende e Fabi Bertotti, ' +
+          'com um modelo de mensagem por consultor (12 configurações de envio) e o ' +
+          'botão “Falar com consultor”. Feito com o apoio de Rafael Pilon.',
+        sistema: 'WhatsApp oficial',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '30/11',
+        titulo: 'Vídeo de treinamento para novos usuários do Metriczz',
+        descricao:
+          'Vídeo e roteiro de orientação, gravados fora do horário de trabalho.',
+        sistema: 'Metriczz',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '01/12',
+        titulo: 'Criação de três BUs · Tadashi, Instituto Prevedello e Enleva Agro',
+        descricao:
+          'Integrações previstas em cada uma: Notas, Campuzz, Metriczz, Backoffice e ' +
+          'Databricks.',
+        sistema: 'BU',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '01/12',
+        titulo: 'Checkouts · Simpósio “Exames normais, paciente exausto” e Masterclass EnlevaAgro',
+        sistema: 'Checkout',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '01/12',
+        titulo: 'Listas de disparo do Financeiro',
+        descricao:
+          'Uma alteração no Databricks deixou incorretos os relatórios que o Financeiro ' +
+          'puxa todo dia. O ajuste foi pedido à equipe da Eduzz; enquanto isso, apoio ' +
+          'na validação das listas de disparo.',
+        sistema: 'Financeiro · Databricks',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '01/12',
+        titulo: 'Conferência do Relatório Diário · EdTech Tomista',
+        descricao:
+          'Conferência dos valores da linha da EdTech Tomista, pedida presencialmente ' +
+          'na Eduzz.',
+        sistema: 'Relatório Diário',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '02/12',
+        titulo: 'Conta de e-mail · Comercial',
+        descricao:
+          'Conta para uma pessoa que começou no Comercial em 07/12.',
+        sistema: 'E-mail',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '03/12',
+        titulo: 'Progresso de uma aluna no Campus 1',
+        descricao:
+          'Não era erro do plugin: a aluna concluiu três disciplinas antes de as ' +
+          'avaliações e as aulas novas entrarem, e o LearnDash manteve a conclusão. A ' +
+          'conclusão foi desmarcada, mantendo as aulas feitas. Para evitar: só liberar ' +
+          'a disciplina com todas as aulas e a avaliação publicadas.',
+        sistema: 'Campus 1 · LearnDash',
+        responsavel: 'André de Souza',
+        status: 'resolvida',
+      },
+      {
+        dia: '04/12',
+        titulo: 'Treinamento de integração com IA',
+        sistema: 'IA',
+        responsavel: 'Cristina Cadete',
+        status: 'resolvida',
+      },
+      {
+        dia: '04/12',
+        titulo: 'Licenças Google Workspace for Education Plus · Vendas',
+        descricao:
+          'Licenças atribuídas a dois e-mails do time de Vendas.',
+        sistema: 'Google Workspace',
+        responsavel: 'Cristina Cadete',
+        status: 'resolvida',
+      },
+    ],
+  },
+  {
+    inicio: '2026-12-07',
+    tarefas: [
+      {
+        dia: '05/12',
+        titulo: 'Relatórios de vendas · Pré do Tadashi e funil VSL da Monaliza',
+        descricao:
+          'Duas listas de vendas pedidas no sábado pelo WhatsApp.',
+        sistema: 'Vendas',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '06/12',
+        titulo: 'Acesso às mensagens de um número comercial',
+        descricao:
+          'Dois consultores deixaram de ter acesso às mensagens do número.',
+        sistema: 'WhatsApp',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '07/12',
+        titulo: 'Links de checkout · Pós do Tadashi',
+        descricao:
+          'Dois links de checkout pedidos pelo WhatsApp.',
+        sistema: 'Checkout',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '07/12',
+        titulo: 'Migração dos projetos do unifast.net.br',
+        descricao:
+          'Levantamento para o roteiro de migração dos projetos do site antigo para o ' +
+          'ambiente oficial da UniFast.',
+        sistema: 'Backoffice',
+        responsavel: 'Cristina Cadete',
+        status: 'aberta',
+      },
+      {
+        dia: '08/12',
+        titulo: 'Requisitos das integrações da BU FAST TRIA',
+        descricao:
+          'Requisitos de emissão de notas, do FastPay e da integração com a Clint ' +
+          'levantados e repassados à BU. A implementação espera o retorno da BU, com as ' +
+          'credenciais por canal seguro.',
+        sistema: 'FastPay · Clint · Notas',
+        responsavel: 'Lucas Paifer',
+        status: 'aguardando',
+      },
+      {
+        dia: '08/12',
+        titulo: 'Conta de e-mail · Time de produto',
+        descricao:
+          'Conta para uma pessoa que começou no time de produto em 01/12.',
+        sistema: 'E-mail',
+        responsavel: 'Rafael Pilon',
+        status: 'resolvida',
+      },
+      {
+        dia: '08/12',
+        titulo: 'Leads de seis consultores no funil Lançamento',
+        descricao:
+          'Leads divididos entre seis consultores, com carga menor para um deles. Os ' +
+          'sem contato ou caixa postal ficaram com os consultores novos, os compradores ' +
+          'saíram da base e o restante foi importado no funil Lançamento.',
+        sistema: 'Bitrix24 · CRM',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '08/12',
+        titulo: 'Webhook da Eduzz · Secretaria da Academia de Libras',
+        descricao:
+          'Webhook no produto para receber o percentual de curso dos alunos.',
+        sistema: 'Eduzz',
+        responsavel: 'Cristina Cadete',
+        status: 'aberta',
+      },
+      {
+        dia: '08/12',
+        titulo: 'Gestão financeira dos clientes B2B',
+        descricao:
+          'Ambiente modelo que cruza Secretaria e vendas, a partir do caso de uma ' +
+          'cliente, para os outros clientes na mesma modalidade.',
+        sistema: 'B2B',
+        responsavel: 'Gabriel Moura',
+        status: 'aberta',
+      },
+      {
+        dia: '09/12',
+        titulo: 'Planilhas de leads do Tadashi sem alunos da Pós',
+        sistema: 'Bitrix24 · CRM',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '09/12',
+        titulo: 'Primeira tentativa de ligação dos leads do Tadashi',
+        descricao:
+          'Registro de que todos os leads já receberam pelo menos uma tentativa de ' +
+          'ligação.',
+        sistema: 'Bitrix24 · CRM',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '09/12',
+        titulo: 'Números no WPP Hub · urgência de telefonia',
+        descricao:
+          'Configuração de quatro números (Secretaria, dois do Financeiro e ' +
+          'Relacionamento), com o time escaneando cada número. Urgente: as equipes ' +
+          'estavam sem ferramenta.',
+        sistema: 'WPP Hub',
+        responsavel: 'Lucas Paifer',
+        status: 'andamento',
+      },
+      {
+        dia: '09/12',
+        titulo: 'Melhorias do WPP Hub pedidas pela Secretaria',
+        descricao:
+          'Integrar a compra do aluno no mesmo fluxo do Bitrix.',
+        sistema: 'WPP Hub',
+        responsavel: 'André de Souza',
+        status: 'aberta',
+      },
+      {
+        dia: '09/12',
+        titulo: 'Controle de ferramentas no app de material',
+        descricao:
+          'Cadastro das ferramentas com a forma de pagamento: mensal, anual, única ou ' +
+          'indefinida.',
+        sistema: 'Ferramentas',
+        responsavel: 'André de Souza',
+        status: 'aberta',
+      },
+      {
+        dia: '09/12',
+        titulo: 'Status de duas vendas no Routerfy',
+        descricao:
+          'Duas vendas pagas apareciam como pendentes. O ajuste no Mixpanel foi feito ' +
+          'em 09/12 e o do Routerfy, em seguida.',
+        sistema: 'Routerfy',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '10/12',
+        titulo: 'Responsável e curso na tela inicial do CRM do Bitrix24',
+        descricao:
+          'Colunas de responsável e curso e filtro por curso mais fácil.',
+        sistema: 'Bitrix24 · CRM',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
+      {
+        dia: '11/12',
+        titulo: 'Carrinhos abandonados da Monaliza no funil Lançamento',
+        descricao:
+          'Importados e distribuídos igualmente entre os consultores.',
+        sistema: 'Bitrix24 · CRM',
+        responsavel: 'Lucas Paifer',
+        status: 'resolvida',
+      },
     ],
   },
 ]

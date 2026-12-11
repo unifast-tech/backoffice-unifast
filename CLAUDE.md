@@ -106,7 +106,7 @@ vinham dele:
   Workers). Cada função tem
   `andamento[]` com as novidades do time, datadas por `MODULO_VENDAS.checkpoint`;
   ao receber novidades por módulo, troque a lista inteira e a data. Accountzz
-  é transversal; UniNotas fica em Financeiro & Fiscal, Pailon e MCP Bitrix24
+  é transversal; UniNotas e DataFast (`u10`) ficam em Financeiro & Fiscal, Pailon e MCP Bitrix24
   (`u9`) em Produto & Tech, e Certificador (`u8`) em Acadêmico & Aprendizagem,
   ao lado do LMS. Cada grupo de apoio lista `sistemaIds[]` (um ou mais cartões
   empilhados). Pailon é o novo nome do Delphi AI, com o mesmo id `u5`. O layout usa
@@ -127,8 +127,9 @@ vinham dele:
   tem o mesmo `responsavel`, ele aparece uma vez no resumo e sai das linhas.
   Valores de oferta (preços de checkout) e links de pagamento ficam fora da
   página; a tarefa descreve o que foi feito. Senhas e URIs com credencial
-  nunca entram. Semanas: 09/11, 16/11 e 23/11/2026 (as duas últimas vindas do
-  Bitrix). Primeira semana: 09 a 13/11/2026, com tarefas de Rafael Pilon
+  nunca entram. Semanas: 09/11, 16/11, 23/11, 30/11 e 07/12/2026 (desde 16/11
+  vindas do Bitrix). Nomes de alunos, de clientes finais e de quem entra ou sai
+  da empresa ficam fora; e-mails também. Primeira semana: 09 a 13/11/2026, com tarefas de Rafael Pilon
   (todas resolvidas) e Lucas Paifer (resolvidas, exceto e-Notas e certificados, aguardando). `aguardando` é a tarefa parada à espera de
   terceiros (decisão, credencial, material).
   Na função Leads, a reestruturação do Mongo da jornada do lead está pausada
@@ -173,31 +174,41 @@ vinham dele:
   [`systems.js`](src/data/systems.js), mude so os sistemas citados: `state`
   /`status`, `statusDetalhe`, `proximosPassos` e `checkpoint: 'dd/mm/aaaa'`
   (a data e por sistema; o estagio da ficha diz "ATUALIZADO EM <data>").
-  Últimas: 27/11/2026, Sprint 1 do Bitrix (Metriczz, Databricks, LeadsHug,
-  UniNotas, Certificador e MCP Bitrix24), 12/11/2026 (Accountzz), 03/11/2026 (Relatório
-  Diário); Campuzz e Pailon sem data. Relatório Diário, Campuzz e Pailon não
-  tinham tarefas na Sprint 1. **Accountzz não segue o fluxo de sprint**
+  Últimas: 11/12/2026, Sprint 2 do Bitrix (sprint ativa de 30/11 a 18/12;
+  Metriczz, Databricks, LeadsHug, UniNotas, Certificador, MCP Bitrix24 e
+  DataFast), 27/11/2026 informado pelo usuário (Accountzz), 03/11/2026
+  (Relatório Diário); Campuzz e Pailon sem data. Relatório Diário, Campuzz,
+  Pailon e LeadsHug não têm tarefas na Sprint 2. Há duas sprints chamadas
+  "Sprint 1" e "Sprint 2" no grupo (as de 2023 estão concluídas): use a ativa
+  em `tasks_sprints_list`. **Accountzz não segue o fluxo de sprint**
   (decisão do usuário em 27/11/2026): a ausência de tarefas no Bitrix não
   indica atraso, e o status dele só muda quando o time informar. `status` pode ser um rotulo
   proprio ("MVP RODANDO", "EM PRODUCAO · EM TESTES") com o `state` dando a
   cor. `AVANCADO` (dourado) e "falta um passo para a entrega"; so `producao`
   conta como modulo ativo, e contagens zeradas somem da ficha tecnica.
-  Accountzz mantém o MVP rodando (`state: 'producao'`); a arquitetura da v2
-  termina em 13/11/2026 e a prototipação é na quarta, 18/11/2026.
+  Accountzz mantém o MVP rodando (`state: 'producao'`); a v2 já passou pela
+  prototipação e está em desenvolvimento (27/11/2026), com prazo no 1º
+  trimestre de 2027 e meta em 31/01/2027.
   Metriczz (`state: 'testes'`, dourado) tem a primeira versão pronta em stage,
   em QA; a primeira publicação na main espera o QA, o IAM em produção e a
   limpeza da saída do Firebase. Vai se chamar "Campuzz Data Module Metriczz"
-  (só depois do material visual). O retrato de 03/11 (meta de 15/11) saiu da
+  (tarefa concluída na Sprint 2; o cartão segue "METRICZZ" até o time
+  confirmar a troca). O retrato de 03/11 (meta de 15/11) saiu da
   ficha. Metriczz ainda não está em produção e não entra na contagem de
   módulos ativos; aparece na contagem “EM TESTES”.
   LeadsHug segue em desenvolvimento: Contatos e CRM implementados no ambiente
   local (nada em produção) e a experiência integrada ST-UI-INT-01 em revisão;
-  a versão de testes prevista para 20/11 depende dela.
+  a liberação da primeira versão fica para depois do retorno do recesso.
   UniNotas (epic monitor-notas) tem a correção da sincronização histórica e a
   exportação CSV prontas, a publicar em produção.
   Certificador (`u8`, ícone `certificado`, ficha em `src/data/certificador.js`)
-  está em homologação no Railway com dados fictícios (`state: 'testes'`);
-  dados reais só depois das provas de proteção e recuperação do banco.
+  teve a homologação aprovada em 27/11/2026 (18 de 18 casos, dados fictícios)
+  e segue em implantação (`state: 'testes'`); dados reais só depois das
+  provas de proteção e recuperação do banco.
+  DataFast (`u10`, ícone `tabela`, ficha em `src/data/datafast.js`) é a
+  consulta financeira de contratos, faturas e transações; as entregas da
+  Sprint 2 estão concluídas e os serviços ativos no Railway, mas fica em
+  `state: 'testes'` até o time confirmar o uso pela equipe financeira.
   MCP Bitrix24 (`u9`, ícone `conector`, ficha em `src/data/mcp-bitrix24.js`)
   está em produção no Railway desde 19/11/2026.
   Relatório Diário (`u6`) pertence a Data, ao lado do Metriczz. Sua ficha está
@@ -211,8 +222,12 @@ vinham dele:
   gold, também em Data. Ficha em `src/data/databricks.js`, fotos em
   `databricks/`. Em produção e em remodelação: PRs #1 a #18 (12/11/2026);
   na Sprint 1, vendas e receita da Routerfy corrigidas na produção (25/11),
-  ingestão do Mongo e segurança publicadas aguardando confirmação, coprodução
-  Eduzz bloqueada até reunião com a Eduzz e M-0006 aguardando desenho. É a camada medalhão que o Metriczz usa; a
+  ingestão do Mongo e segurança concluídas; na Sprint 2, contratos de dados da
+  bronze em produção e o resto da sprint voltado a proteger o pipeline
+  (qualidade a cada gravação, bronze sem duplicatas, testes automáticos).
+  Coprodução Eduzz bloqueada até reunião com a Eduzz e M-0006 aguardando
+  desenho. Valores possíveis ainda não corrigidos (ex.: a soma das diferenças
+  das vendas pagas) ficam fora; contagens de casos entram. É a camada medalhão que o Metriczz usa; a
   informação antiga de que o Metriczz "saiu do Databricks" não vale mais.
   Os totais de receita e de taxas da empresa ficam fora da página (mesmo
   critério das telas borradas); os valores dos casos corrigidos aparecem.

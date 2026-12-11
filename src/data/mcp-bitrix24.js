@@ -1,5 +1,5 @@
-/* Conteúdo das tarefas da Sprint 1 no Bitrix (projeto Projetos Tech, epic
-   mcp_bitrix), lidas em 27/11/2026. O status e a identificação ficam no
+/* Conteúdo das tarefas das Sprints 1 e 2 e do backlog no Bitrix (projeto
+   Projetos Tech, epic mcp_bitrix), lidas em 11/12/2026. O status e a identificação ficam no
    catálogo systems.js. */
 export const FICHA_MCP_BITRIX24 = {
   subtitulo: 'Servidor MCP que liga assistentes de IA ao Bitrix24 da UniFast',
@@ -66,12 +66,54 @@ export const FICHA_MCP_BITRIX24 = {
       ],
     },
     {
+      titulo: 'A PUBLICAR · CRM',
+      pendente: true,
+      itens: [
+        {
+          nome: 'Escrita no CRM · PR #14',
+          descricao:
+            'Criar e atualizar negócios, mover etapas, gravar campos existentes, criar ' +
+            'etapas e atividades. PR aprovado pela equipe, com 292 testes; falta publicar ' +
+            'e validar em dados de teste autorizados.',
+        },
+      ],
+    },
+    {
+      titulo: 'SPRINT 2 · A FAZER',
+      pendente: true,
+      texto: 'Cada item passa por revisão do time tech antes da produção.',
+      itens: [
+        {
+          nome: 'Épicos pelo nome',
+          descricao:
+            'Encontrar o épico pelo nome e associar a tarefa. Sem resultado ou com nomes ' +
+            'ambíguos, mostra as opções e não altera nada.',
+        },
+        {
+          nome: 'Desligamento de usuários',
+          descricao:
+            'Desativar um funcionário no Bitrix com permissão própria, um ID por vez, ' +
+            'conferência antes e depois e transferência das tarefas.',
+        },
+        {
+          nome: 'Auditoria por usuário e ferramenta',
+          descricao:
+            'Registrar quem fez cada ação, por qual ferramenta e com que resultado, sem ' +
+            'gravar tokens nem o conteúdo das tarefas.',
+        },
+        {
+          nome: 'Base própria e gestor de tarefas',
+          descricao:
+            'Desenhar um banco PostgreSQL das tarefas, primeiro como cópia só de leitura ' +
+            'do Bitrix, e depois avaliar um gestor de tarefas próprio da UniFast.',
+        },
+      ],
+    },
+    {
       titulo: 'EVOLUÇÃO FUTURA',
       pendente: true,
       itens: [
         { nome: 'Idempotência persistente', descricao: 'Evitar escrita repetida mesmo após reinício do servidor.' },
-        { nome: 'Busca de épicos por nome', descricao: 'Hoje o epic não aparece nas consultas de tarefa.' },
-        { nome: 'Desativação de usuários', descricao: 'Completar o ciclo iniciado pelos convites.' },
         { nome: 'Claude Desktop e Claude Code', descricao: 'Ainda não validados; o Claude web já foi.' },
       ],
     },
@@ -106,14 +148,18 @@ export const FICHA_MCP_BITRIX24 = {
   statusDetalhe: [
     'Em produção no Railway desde 19/11/2026, validado com Claude, ChatGPT e Codex.',
     'A extensão de feed de projetos e convites foi aceita em produção em 24/11/2026.',
+    'Sprint 2 (Bitrix, 11/12/2026): a escrita no CRM foi aprovada no PR #14 e espera ' +
+      'publicação e validação. Épicos pelo nome, desligamento de usuários, auditoria e ' +
+      'base própria de tarefas estão planejados.',
   ],
   proximosPassos: [
-    'Validar Claude Desktop e Claude Code',
+    'Publicar e validar a escrita no CRM',
     'Busca de épicos por nome',
-    'Idempotência persistente e desativação de usuários',
+    'Auditoria por usuário e desligamento de usuários',
+    'Desenhar a base própria de tarefas',
   ],
   fonte:
-    'Tarefas da Sprint 1 no Bitrix (epic mcp_bitrix), lidas em 27/11/2026. ' +
-    'Responsável: Lucas Paifer.',
+    'Tarefas das Sprints 1 e 2 e do backlog no Bitrix (epic mcp_bitrix), lidas em ' +
+    '11/12/2026. Responsável: Lucas Paifer.',
   papel: 'Ponte entre os assistentes de IA do time e o Bitrix24 da UniFast.',
 }

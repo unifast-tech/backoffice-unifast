@@ -1,13 +1,13 @@
 /* Conteúdo das tarefas da Sprint 1 e do backlog no Bitrix (projeto Projetos
-   Tech, epic certificador-unifast), lidas em 27/11/2026. O status e a
+   Tech, epic certificador-unifast), lidas em 11/12/2026. O status e a
    identificação ficam no catálogo systems.js. */
 export const FICHA_CERTIFICADOR = {
   subtitulo: 'Emissão de certificados e históricos da Secretaria',
   tagline: 'Da planilha ao certificado, com revisão antes de emitir.',
   resumo:
     'Gera o certificado e o histórico de cada aluno em DOCX a partir de uma planilha ' +
-    'CSV ou XLSX, com revisão antes de emitir e login individual da equipe. Está em ' +
-    'homologação no Railway, com dados fictícios.',
+    'CSV ou XLSX, com revisão antes de emitir e login individual da equipe. A ' +
+    'homologação no Railway, com dados fictícios, foi aprovada em 27/11/2026.',
   categoria: 'Acadêmico & Aprendizagem',
   tipo: 'Ferramenta interna da Secretaria',
 
@@ -45,26 +45,45 @@ export const FICHA_CERTIFICADOR = {
       ],
     },
     {
-      titulo: 'SPRINT 1 · EM HOMOLOGAÇÃO',
+      titulo: 'HOMOLOGAÇÃO APROVADA · 27/11',
+      itens: [
+        {
+          nome: 'Roteiro de 18 casos · 18 de 18',
+          descricao:
+            'Com dados fictícios: login e sessão, modelos e versões, importação CSV e ' +
+            'XLSX, correção de pendências, conteúdo dos DOCX, lotes e arquivo original, ' +
+            'busca de aluno, entradas inválidas, clique repetido e acesso por link.',
+        },
+        {
+          nome: 'Recuperação pontual do banco (PITR)',
+          descricao:
+            'Ativada no PostgreSQL do Railway, com a primeira cópia-base registrada, além ' +
+            'do snapshot manual e do backup diário.',
+        },
+      ],
+    },
+    {
+      titulo: 'IMPLANTAÇÃO · EM ANDAMENTO',
       pendente: true,
       itens: [
         {
           nome: 'ST-03-B · implantação no Railway',
           descricao:
-            'A tela de login está no ar no ambiente de homologação. Em 26/11 foram feitos ' +
-            'um snapshot manual e o backup diário com retenção de 6 dias. Faltam ativar a ' +
-            'recuperação pontual do banco (PITR), restaurar num serviço isolado e dar ao ' +
-            'gateway um serviço e um healthcheck próprios.',
-        },
-        {
-          nome: 'Roteiro de homologação',
-          descricao: '18 casos com dados fictícios, conduzidos por Rafael Pilon e Lucas Paifer.',
+            'Faltam o plano revisado de restauração num serviço isolado, as provas de ' +
+            'rede privada, TLS e armazenamento no destino, as credenciais separadas e o ' +
+            'aceite de operação. Restauração e virada só com autorização própria.',
         },
         {
           nome: 'Revisão de runtime e segurança do destino',
           descricao:
             'Levantamento feito em 26/11. Falta o parecer com a evidência do TLS do banco ' +
             'e do isolamento da chave no build.',
+        },
+        {
+          nome: 'Contas da equipe criadas por um administrador',
+          descricao:
+            'Senha temporária de uso único, trocada no primeiro acesso, sem cadastro ' +
+            'público. O plano aguarda revisão e aprovação antes de qualquer código.',
         },
       ],
     },
@@ -121,7 +140,7 @@ export const FICHA_CERTIFICADOR = {
     'que a criptografia, o controle de acesso e a recuperação do banco estejam provados ' +
     'no destino.',
   integracoes: [
-    { sistema: 'Railway', descricao: 'Ambiente de homologação, com backup diário e snapshot.' },
+    { sistema: 'Railway', descricao: 'Ambiente de homologação, com backup diário, snapshot e PITR.' },
     { sistema: 'API do campus', nota: 'standby', descricao: 'Aguarda o fornecedor trazer os dados pessoais necessários.' },
   ],
   tecnologia: [
@@ -132,19 +151,21 @@ export const FICHA_CERTIFICADOR = {
     ['Documentos', 'DOCX a partir de CSV/XLSX'],
   ],
   statusDetalhe: [
-    'Sprint 1 (Bitrix, 27/11/2026). A emissão por planilha e o login individual estão ' +
-      'prontos. O sistema está em homologação no Railway, com dados fictícios.',
+    'Bitrix, 11/12/2026. A emissão por planilha e o login individual estão prontos, e a ' +
+      'homologação no Railway, com dados fictícios, foi aprovada em 27/11: 18 de 18 casos.',
+    'A recuperação pontual do banco já está ativa. A implantação segue com a revisão de ' +
+      'segurança do destino e o plano de restauração isolada.',
     'A persistência no PostgreSQL está bloqueada até as provas de proteção e ' +
       'recuperação do banco; só depois disso entram dados reais.',
   ],
   proximosPassos: [
-    'Concluir o roteiro de homologação de 18 casos',
-    'Ativar a recuperação pontual do banco e testar uma restauração isolada',
     'Fechar o parecer de runtime e segurança do destino',
+    'Aprovar e testar a restauração isolada do banco',
+    'Aprovar o plano de contas criadas por administrador',
     'Liberar a persistência no PostgreSQL e os dados reais',
   ],
   fonte:
     'Tarefas da Sprint 1 e do backlog no Bitrix (epic certificador-unifast), lidas em ' +
-    '27/11/2026. Responsável: Lucas Paifer; homologação com Rafael Pilon.',
+    '11/12/2026. Responsável e homologação: Lucas Paifer.',
   papel: 'Emissão de certificados e históricos escolares da Secretaria da UniFast.',
 }
